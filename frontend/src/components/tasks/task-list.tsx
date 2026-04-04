@@ -48,9 +48,9 @@ export function TaskList({
   // Loading state
   if (isLoading) {
     return (
-      <div className="flex flex-col items-center justify-center py-12">
+      <div className="flex flex-col items-center justify-center py-16">
         <Spinner size="lg" />
-        <p className="mt-4 text-sm text-gray-500">Loading tasks...</p>
+        <p className="mt-4 text-sm text-slate-400">Loading tasks...</p>
       </div>
     );
   }

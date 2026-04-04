@@ -30,21 +30,21 @@ interface TaskItemProps {
 
 const priorityConfig = {
   low: {
-    bg: 'bg-blue-50',
-    text: 'text-blue-700',
-    border: 'border-blue-200',
+    bg: 'bg-blue-500/10',
+    text: 'text-blue-400',
+    border: 'border-blue-500/20',
     label: 'Low',
   },
   medium: {
-    bg: 'bg-yellow-50',
-    text: 'text-yellow-700',
-    border: 'border-yellow-200',
+    bg: 'bg-amber-500/10',
+    text: 'text-amber-400',
+    border: 'border-amber-500/20',
     label: 'Medium',
   },
   high: {
-    bg: 'bg-danger-50',
-    text: 'text-danger-700',
-    border: 'border-danger-200',
+    bg: 'bg-red-500/10',
+    text: 'text-red-400',
+    border: 'border-red-500/20',
     label: 'High',
   },
 };
@@ -104,14 +104,20 @@ export function TaskItem({
   return (
     <li
       className={`
-        group flex items-start gap-3 rounded-lg border bg-white p-4
-        transition-all duration-200
-        hover:shadow-md
-        ${isCompleted ? 'border-gray-200 bg-gray-50' : 'border-gray-200'}
-        ${overdue ? 'border-l-4 border-l-danger-500' : ''}
+        group relative flex items-start gap-3 rounded-xl border bg-white/5 backdrop-blur-md p-4
+        transition-all duration-300
+        hover:bg-white/10 hover:border-white/20 hover:shadow-lg
+        ${isCompleted ? 'border-white/5 opacity-70' : 'border-white/10'}
+        ${overdue ? 'border-l-4 border-l-red-500' : ''}
       `}
       role="listitem"
     >
+      {/* Subtle glow on hover */}
+      <div
+        className="absolute -inset-px rounded-xl bg-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+        aria-hidden="true"
+      />
+
       {/* Checkbox */}
       <TaskCheckbox
         taskId={task.id}
@@ -127,7 +133,7 @@ export function TaskItem({
         <h3
           className={`
             text-base font-medium truncate
-            ${isCompleted ? 'text-gray-500 line-through' : 'text-gray-900'}
+            ${isCompleted ? 'text-slate-500 line-through' : 'text-white'}
           `}
         >
           {task.title}
@@ -138,7 +144,7 @@ export function TaskItem({
           <p
             className={`
               mt-1 text-sm truncate
-              ${isCompleted ? 'text-gray-400' : 'text-gray-600'}
+              ${isCompleted ? 'text-slate-600' : 'text-slate-400'}
             `}
           >
             {task.description}
@@ -164,10 +170,10 @@ export function TaskItem({
                 inline-flex items-center gap-1 text-xs
                 ${
                   overdue
-                    ? 'text-danger-600 font-medium'
+                    ? 'text-red-400 font-medium'
                     : isCompleted
-                      ? 'text-gray-400'
-                      : 'text-gray-500'
+                      ? 'text-slate-600'
+                      : 'text-slate-400'
                 }
               `}
             >
@@ -192,7 +198,7 @@ export function TaskItem({
 
           {/* Completed Date */}
           {isCompleted && task.completedAt && (
-            <span className="text-xs text-success-600">
+            <span className="text-xs text-green-400">
               Completed {formatDate(task.completedAt.toISOString())}
             </span>
           )}

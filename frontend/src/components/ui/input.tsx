@@ -52,16 +52,16 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="mb-1.5 block text-sm font-medium text-gray-700"
+            className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300"
           >
             {label}
-            {required && <span className="ml-1 text-danger-600">*</span>}
+            {required && <span className="ml-1 text-red-500">*</span>}
           </label>
         )}
 
         <div className="relative">
           {leftIcon && (
-            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400 dark:text-slate-500">
               {leftIcon}
             </div>
           )}
@@ -78,14 +78,14 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
               input-base
               ${leftIcon ? 'pl-10' : ''}
               ${rightIcon ? 'pr-10' : ''}
-              ${error ? 'border-danger-500 focus:border-danger-500 focus:ring-danger-500/20' : ''}
+              ${error ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''}
               ${className}
             `}
             {...props}
           />
 
           {rightIcon && (
-            <div className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400">
+            <div className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 dark:text-slate-500">
               {rightIcon}
             </div>
           )}
@@ -110,7 +110,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         )}
 
         {hint && !error && (
-          <p id={hintId} className="mt-1 text-sm text-gray-500">
+          <p id={hintId} className="mt-1 text-sm text-gray-500 dark:text-slate-400">
             {hint}
           </p>
         )}

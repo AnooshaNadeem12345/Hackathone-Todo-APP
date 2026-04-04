@@ -30,7 +30,7 @@ export function Header({ className = '' }: HeaderProps) {
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full border-b border-gray-200 bg-white/80 backdrop-blur-md ${className}`}
+      className={`sticky top-0 z-40 w-full border-b border-white/10 bg-black/60 backdrop-blur-lg ${className}`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
@@ -39,7 +39,7 @@ export function Header({ className = '' }: HeaderProps) {
           className="flex items-center gap-2.5"
           aria-label="Task Manager Home"
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-600">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 shadow-lg shadow-blue-500/20">
             <svg
               className="h-5 w-5 text-white"
               fill="none"
@@ -55,16 +55,16 @@ export function Header({ className = '' }: HeaderProps) {
               />
             </svg>
           </div>
-          <span className="hidden text-lg font-semibold text-gray-900 sm:inline-block">
-            Task Manager
+          <span className="hidden text-lg font-semibold bg-gradient-to-r from-blue-400 to-blue-300 bg-clip-text text-transparent sm:inline-block">
+            TaskFlow
           </span>
         </Link>
 
         {/* Desktop Navigation */}
         <div className="hidden items-center gap-4 sm:flex">
           {/* User Greeting */}
-          <span className="text-sm text-gray-600">
-            Welcome, <span className="font-medium text-gray-900">{userName}</span>
+          <span className="text-sm text-slate-400">
+            Welcome, <span className="font-medium text-white">{userName}</span>
           </span>
 
           {/* Sign Out */}
@@ -75,7 +75,7 @@ export function Header({ className = '' }: HeaderProps) {
         <button
           type="button"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="flex h-10 w-10 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500 sm:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-400 hover:bg-white/5 hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 sm:hidden"
           aria-label="Toggle menu"
           aria-expanded={isMobileMenuOpen}
         >
@@ -115,14 +115,14 @@ export function Header({ className = '' }: HeaderProps) {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="border-t border-gray-200 bg-white px-4 py-4 sm:hidden">
+        <div className="border-t border-white/10 bg-black/80 backdrop-blur-xl px-4 py-4 sm:hidden">
           <div className="space-y-4">
             {/* User Info */}
-            <div className="pb-4 border-b border-gray-200">
-              <p className="text-sm text-gray-600">
-                Welcome, <span className="font-medium text-gray-900">{userName}</span>
+            <div className="pb-4 border-b border-white/10">
+              <p className="text-sm text-slate-400">
+                Welcome, <span className="font-medium text-white">{userName}</span>
               </p>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-slate-500 mt-1">
                 {session?.user?.email}
               </p>
             </div>

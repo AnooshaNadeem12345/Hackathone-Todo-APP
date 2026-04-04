@@ -179,11 +179,11 @@ export function SignupForm() {
   return (
     <div className="w-full">
       <div className="mb-6 text-center">
-        <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl">
+        <h1 className="text-2xl font-bold sm:text-3xl bg-gradient-to-r from-blue-400 to-blue-300 bg-clip-text text-transparent">
           Create an account
         </h1>
-        <p className="mt-2 text-sm text-gray-600">
-          Get started with Task Manager
+        <p className="mt-2 text-sm text-slate-400">
+          Get started with TaskFlow
         </p>
       </div>
 
@@ -236,11 +236,11 @@ export function SignupForm() {
             required
             disabled={isLoading}
           />
-          
+
           {formData.password && (
             <div className="mt-2">
               <div className="mb-1 flex items-center justify-between">
-                <span className="text-xs text-gray-500">
+                <span className="text-xs text-slate-400">
                   Password strength: {strengthInfo.label}
                 </span>
               </div>
@@ -251,7 +251,7 @@ export function SignupForm() {
                     className={`h-1 flex-1 rounded-full transition-colors ${
                       level <= passwordStrength
                         ? strengthInfo.color
-                        : 'bg-gray-200'
+                        : 'bg-white/10'
                     }`}
                   />
                 ))}
@@ -280,20 +280,20 @@ export function SignupForm() {
             name="terms"
             id="terms"
             required
-            className="mt-1 h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+            className="mt-1 h-4 w-4 rounded border-white/20 bg-white/5 text-blue-500 focus:ring-blue-500 focus:ring-offset-0"
           />
-          <label htmlFor="terms" className="ml-2 text-sm text-gray-600">
+          <label htmlFor="terms" className="ml-2 text-sm text-slate-400">
             I agree to the{' '}
             <Link
               href="/terms"
-              className="font-medium text-primary-600 hover:text-primary-700"
+              className="font-medium text-blue-400 hover:text-blue-300 transition-colors duration-200"
             >
               Terms of Service
             </Link>{' '}
             and{' '}
             <Link
               href="/privacy"
-              className="font-medium text-primary-600 hover:text-primary-700"
+              className="font-medium text-blue-400 hover:text-blue-300 transition-colors duration-200"
             >
               Privacy Policy
             </Link>
@@ -306,6 +306,7 @@ export function SignupForm() {
           fullWidth
           loading={isLoading}
           disabled={isLoading}
+          className="!bg-gradient-to-r !from-blue-600 !to-blue-500 hover:!from-blue-500 hover:!to-blue-400 !shadow-lg !shadow-blue-500/20 hover:!shadow-blue-500/40 !transition-all !duration-300"
         >
           {isLoading ? (
             <>
@@ -318,11 +319,11 @@ export function SignupForm() {
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-gray-600">
+      <p className="mt-6 text-center text-sm text-slate-400">
         Already have an account?{' '}
         <Link
           href="/login"
-          className="font-medium text-primary-600 hover:text-primary-700"
+          className="font-medium text-blue-400 hover:text-blue-300 transition-colors duration-200"
         >
           Sign in
         </Link>

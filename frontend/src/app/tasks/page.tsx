@@ -114,21 +114,22 @@ export default function TasksPage() {
   }, []);
 
   return (
-    <div className="space-y-6">
-      {/* Page Header */}
+    <div className="space-y-8">
+      {/* Page Header with Gradient Title */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl">
+          <h1 className="text-3xl font-bold sm:text-4xl md:text-5xl bg-gradient-to-r from-blue-400 to-indigo-600 bg-clip-text text-transparent">
             My Tasks
           </h1>
-          <p className="mt-1 text-sm text-gray-600">
-            Manage and organize your tasks
+          <p className="mt-1 text-sm text-slate-400">
+            Manage and organize your tasks efficiently
           </p>
         </div>
 
         <Button
           variant="primary"
           onClick={() => setIsCreateModalOpen(true)}
+          className="!bg-gradient-to-r !from-blue-600 !to-blue-500 hover:!from-blue-500 hover:!to-blue-400 !shadow-lg !shadow-blue-500/20 hover:!shadow-blue-500/40 !transition-all !duration-300 hover:!scale-105"
           leftIcon={
             <svg
               className="h-5 w-5"
@@ -146,53 +147,103 @@ export default function TasksPage() {
             </svg>
           }
         >
-          New Task
+          Create New Task
         </Button>
       </div>
 
-      {/* Filter Tabs */}
-      <div className="border-b border-gray-200">
-        <nav className="-mb-px flex gap-4" aria-label="Task filters">
-          {(['all', 'active', 'completed'] as FilterType[]).map((filterType) => (
-            <button
-              key={filterType}
-              type="button"
-              onClick={() => setFilter(filterType)}
-              className={`
-                pb-3 text-sm font-medium transition-colors
-                ${
-                  filter === filterType
-                    ? 'border-b-2 border-primary-500 text-primary-600'
-                    : 'border-b-2 border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'
-                }
-              `}
-              aria-current={filter === filterType ? 'page' : undefined}
-            >
-              {filterType.charAt(0).toUpperCase() + filterType.slice(1)}
-              {filterType === 'all' && (
-                <span className="ml-1.5 rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600">
-                  {tasks.length}
-                </span>
-              )}
-              {filterType === 'active' && (
-                <span className="ml-1.5 rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600">
-                  {tasks.filter((t) => t.status !== 'completed').length}
-                </span>
-              )}
-              {filterType === 'completed' && (
-                <span className="ml-1.5 rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600">
-                  {tasks.filter((t) => t.status === 'completed').length}
-                </span>
-              )}
-            </button>
-          ))}
-        </nav>
+      {/* Stat Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {/* Total Tasks */}
+        <div className="relative p-5 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-blue-400/30 transition-all duration-300">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-xs font-medium text-slate-400 uppercase tracking-wide">Total</p>
+              <p className="mt-1 text-3xl font-bold text-white">{tasks.length}</p>
+            </div>
+            <div className="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center">
+              <svg className="w-6 h-6 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        {/* Active Tasks */}
+        <div className="relative p-5 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-amber-400/30 transition-all duration-300">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-xs font-medium text-slate-400 uppercase tracking-wide">Active</p>
+              <p className="mt-1 text-3xl font-bold text-white">
+                {tasks.filter((t) => t.status !== 'completed').length}
+              </p>
+            </div>
+            <div className="w-12 h-12 rounded-xl bg-amber-500/20 flex items-center justify-center">
+              <svg className="w-6 h-6 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        {/* Completed Tasks */}
+        <div className="relative p-5 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-green-400/30 transition-all duration-300">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-xs font-medium text-slate-400 uppercase tracking-wide">Completed</p>
+              <p className="mt-1 text-3xl font-bold text-white">
+                {tasks.filter((t) => t.status === 'completed').length}
+              </p>
+            </div>
+            <div className="w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center">
+              <svg className="w-6 h-6 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Filter Tabs - Pill Design */}
+      <div className="flex items-center gap-2 p-1.5 rounded-xl bg-white/5 backdrop-blur-md border border-white/10 w-fit">
+        {(['all', 'active', 'completed'] as FilterType[]).map((filterType) => (
+          <button
+            key={filterType}
+            type="button"
+            onClick={() => setFilter(filterType)}
+            className={`
+              relative px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300
+              ${
+                filter === filterType
+                  ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20'
+                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+              }
+            `}
+            aria-current={filter === filterType ? 'page' : undefined}
+          >
+            {filterType.charAt(0).toUpperCase() + filterType.slice(1)}
+            {filterType === 'all' && (
+              <span className={`ml-1.5 text-xs ${filter === filterType ? 'text-blue-200' : 'text-slate-500'}`}>
+                {tasks.length}
+              </span>
+            )}
+            {filterType === 'active' && (
+              <span className={`ml-1.5 text-xs ${filter === filterType ? 'text-blue-200' : 'text-slate-500'}`}>
+                {tasks.filter((t) => t.status !== 'completed').length}
+              </span>
+            )}
+            {filterType === 'completed' && (
+              <span className={`ml-1.5 text-xs ${filter === filterType ? 'text-blue-200' : 'text-slate-500'}`}>
+                {tasks.filter((t) => t.status === 'completed').length}
+              </span>
+            )}
+          </button>
+        ))}
       </div>
 
       {/* Error Message */}
       {error && (
         <div
-          className="rounded-lg bg-danger-50 p-4 text-danger-800"
+          className="rounded-xl bg-red-500/10 border border-red-500/20 p-4 text-red-300"
           role="alert"
         >
           <div className="flex items-center gap-2">

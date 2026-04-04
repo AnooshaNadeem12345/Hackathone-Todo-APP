@@ -129,10 +129,10 @@ export function LoginForm() {
   return (
     <div className="w-full">
       <div className="mb-6 text-center">
-        <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl">
+        <h1 className="text-2xl font-bold sm:text-3xl bg-gradient-to-r from-blue-400 to-blue-300 bg-clip-text text-transparent">
           Welcome back
         </h1>
-        <p className="mt-2 text-sm text-gray-600">
+        <p className="mt-2 text-sm text-slate-400">
           Sign in to your account to continue
         </p>
       </div>
@@ -177,14 +177,14 @@ export function LoginForm() {
             <input
               type="checkbox"
               name="remember"
-              className="h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+              className="h-4 w-4 rounded border-white/20 bg-white/5 text-blue-500 focus:ring-blue-500 focus:ring-offset-0"
             />
-            <span className="ml-2 text-sm text-gray-600">Remember me</span>
+            <span className="ml-2 text-sm text-slate-400">Remember me</span>
           </label>
 
           <Link
             href="/forgot-password"
-            className="text-sm font-medium text-primary-600 hover:text-primary-700"
+            className="text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors duration-200"
           >
             Forgot password?
           </Link>
@@ -196,6 +196,7 @@ export function LoginForm() {
           fullWidth
           loading={isLoading}
           disabled={isLoading}
+          className="!bg-gradient-to-r !from-blue-600 !to-blue-500 hover:!from-blue-500 hover:!to-blue-400 !shadow-lg !shadow-blue-500/20 hover:!shadow-blue-500/40 !transition-all !duration-300"
         >
           {isLoading ? (
             <>
@@ -208,11 +209,11 @@ export function LoginForm() {
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-gray-600">
+      <p className="mt-6 text-center text-sm text-slate-400">
         Don&apos;t have an account?{' '}
         <Link
           href="/signup"
-          className="font-medium text-primary-600 hover:text-primary-700"
+          className="font-medium text-blue-400 hover:text-blue-300 transition-colors duration-200"
         >
           Sign up
         </Link>

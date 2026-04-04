@@ -15,24 +15,29 @@
     @apply scroll-smooth;
     -webkit-text-size-adjust: 100%;
   }
-  
+
   body {
     @apply bg-gray-50 text-gray-900 antialiased;
     @apply min-h-screen;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
-  
+
+  /* Dark body for auth pages (login/signup) */
+  body.dark-bg {
+    @apply bg-gray-950 text-white;
+  }
+
   /* Focus styles for accessibility */
   :focus-visible {
-    @apply outline-none ring-2 ring-primary-500 ring-offset-2;
+    @apply outline-none ring-2 ring-blue-500 ring-offset-2;
     @apply ring-offset-white;
   }
-  
+
   /* Remove default button styles */
   button {
     @apply cursor-pointer;
   }
-  
+
   /* Input autofill styles */
   input:-webkit-autofill,
   input:-webkit-autofill:hover,
@@ -50,11 +55,11 @@
   /* Form input base styles */
   .input-base {
     @apply w-full px-4 py-2.5;
-    @apply bg-white border border-gray-300 rounded-lg;
-    @apply text-gray-900 placeholder-gray-400;
+    @apply bg-white dark:bg-white/5 border border-gray-300 dark:border-white/10 rounded-lg;
+    @apply text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-slate-500;
     @apply transition-colors duration-200;
-    @apply focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20;
-    @apply disabled:bg-gray-100 disabled:cursor-not-allowed;
+    @apply focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20;
+    @apply disabled:bg-gray-100 dark:disabled:bg-white/10 disabled:cursor-not-allowed;
     @apply min-h-[44px]; /* Touch target minimum */
   }
   
@@ -71,16 +76,16 @@
   /* Primary button */
   .btn-primary {
     @apply btn-base;
-    @apply bg-primary-600 text-white;
-    @apply hover:bg-primary-700 active:bg-primary-800;
-    @apply focus:ring-primary-500;
+    @apply bg-blue-600 text-white;
+    @apply hover:bg-blue-700 active:bg-blue-800;
+    @apply focus:ring-blue-500;
   }
-  
+
   /* Secondary button */
   .btn-secondary {
     @apply btn-base;
-    @apply bg-white text-gray-700 border border-gray-300;
-    @apply hover:bg-gray-50 active:bg-gray-100;
+    @apply bg-white dark:bg-white/5 text-gray-700 dark:text-slate-300 border border-gray-300 dark:border-white/10;
+    @apply hover:bg-gray-50 dark:hover:bg-white/10 active:bg-gray-100 dark:active:bg-white/15;
     @apply focus:ring-gray-500;
   }
   
@@ -129,7 +134,7 @@
   
   /* Error message */
   .error-message {
-    @apply text-danger-600 text-sm mt-1;
+    @apply text-red-600 dark:text-red-400 text-sm mt-1;
     @apply flex items-center gap-1.5;
   }
   
@@ -221,6 +226,78 @@
 }
 
 @keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes float-delayed {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    opacity: 0.4;
+    filter: blur(40px);
+  }
+  50% {
+    opacity: 0.8;
+    filter: blur(60px);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes check-bounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes task-enter {
   from {
     transform: translateX(-100%);
     opacity: 0;
