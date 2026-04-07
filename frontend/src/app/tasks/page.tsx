@@ -6,6 +6,7 @@ import { TaskList } from '@/components/tasks/task-list';
 import { CreateTaskModal } from '@/components/tasks/create-task-modal';
 import { EditTaskModal } from '@/components/tasks/edit-task-modal';
 import { DeleteConfirmModal } from '@/components/tasks/delete-confirm';
+import { ChatAssistant } from '@/components/chat/chat-assistant';
 import { useTasks } from '@/hooks/use-tasks';
 import type { Task, TaskData } from '@/types/task';
 
@@ -300,6 +301,9 @@ export default function TasksPage() {
         onConfirm={handleDeleteTask}
         isLoading={isDeleting}
       />
+
+      {/* AI Chat Assistant - floating widget in bottom-right corner */}
+      <ChatAssistant />
     </div>
   );
 }

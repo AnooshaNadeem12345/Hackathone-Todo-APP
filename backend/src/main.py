@@ -17,6 +17,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from .core.config import get_settings
 from .core.database import init_db, close_db
 from .api.routes import router as tasks_router
+from .api.chat import router as chat_router
 
 # Configure logging
 logging.basicConfig(
@@ -100,6 +101,7 @@ def create_application() -> FastAPI:
 
     # Include routers
     app.include_router(tasks_router)
+    app.include_router(chat_router)
 
     # Register exception handlers
     register_exception_handlers(app)

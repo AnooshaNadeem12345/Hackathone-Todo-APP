@@ -17,6 +17,11 @@ from .tasks import (
     TaskUpdate,
     TaskResponse,
 )
+from .chat import (
+    ChatRequest,
+    ChatResponseData,
+    ToolCallInfo,
+)
 
 __all__ = [
     "APIResponse",
@@ -26,4 +31,7 @@ __all__ = [
     "TaskCreate",
     "TaskUpdate",
     "TaskResponse",
+    "ChatRequest",
+    "ChatResponseData",
+    "ToolCallInfo",
 ]

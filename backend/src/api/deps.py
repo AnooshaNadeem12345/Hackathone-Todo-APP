@@ -20,6 +20,7 @@ from ..core.security import (
     audit_auth_failure,
     audit_user_id_mismatch,
 )
+from ..core.config import get_settings
 
 logger = logging.getLogger(__name__)
 
@@ -59,20 +60,30 @@ async def get_current_user_id(
     try:
         user_id = verify_token(token)
         return user_id
-    except TokenExpiredError:
-        audit_auth_failure("token_expired")
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Token has expired",
-            headers={"WWW-Authenticate": "Bearer"},
-        ) from None
-    except InvalidTokenError:
+    except (TokenExpiredError, InvalidTokenError) as e:
+        # Dev mode fallback: try to parse token as raw UUID
+        # This allows Better Auth dev session IDs to work as tokens
+        settings = get_settings()
+        if settings.is_development:
+            try:
+                return UUID(token)
+            except (ValueError, AttributeError):
+                pass
+        # Re-raise the original auth error
+        error_type = type(e).__name__
+        if error_type == "TokenExpiredError":
+            audit_auth_failure("token_expired")
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Token has expired",
+                headers={"WWW-Authenticate": "Bearer"},
+            ) from e
         audit_auth_failure("invalid_token")
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid authentication token",
             headers={"WWW-Authenticate": "Bearer"},
-        ) from None
+        ) from e
 
 
 async def get_current_user_id_str(

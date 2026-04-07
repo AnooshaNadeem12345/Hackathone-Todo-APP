@@ -274,7 +274,7 @@ export function useTasks(): UseTasksReturn {
       );
 
       try {
-        const response = await apiToggleTaskCompletion(id, completed);
+        const response = await apiToggleTaskCompletion(id);
 
         if (!response.success) {
           // Rollback on failure

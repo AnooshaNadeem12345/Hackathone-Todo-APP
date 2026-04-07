@@ -40,6 +40,11 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     jwt_max_expiration_days: int = 7
 
+    # OpenRouter / AI Agent Configuration
+    openrouter_api_key: str = ""
+    openrouter_model: str = "anthropic/claude-3.5-sonnet"
+    mcp_server_url: str = "http://localhost:8000"
+
     @property
     def is_production(self) -> bool:
         """Check if running in production environment."""
